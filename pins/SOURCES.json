@@ -29,5 +29,6 @@
   "chapter22_regression": "25/25 PASS",
   "chapter23_regression": "22/22 PASS",
   "chapter30_regression": "15/15 PASS",
-  "ecosystem_closed_loop_pass": false
+  "ecosystem_closed_loop_pass": false,
+  "candidate_commit": "2043cd78fd664be9fa91da3be645accb96ca7109"
 }
