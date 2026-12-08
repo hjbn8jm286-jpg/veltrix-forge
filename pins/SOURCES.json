@@ -45,5 +45,6 @@
   "live_market": 0,
   "chapter22": "25/25 PASS (local dual-host; federated_network_claim=false)",
   "chapter23_regression": "22/22 PASS",
-  "chapter30_regression": "15/15 PASS"
+  "chapter30_regression": "15/15 PASS",
+  "candidate_commit": "f57e8386dd11e225ef2fe1f156fddf1f37ee985e"
 }
