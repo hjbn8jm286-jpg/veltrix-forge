@@ -1,0 +1,30 @@
+test_corrupt_resolution_row_denied_on_execute (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_crash_after_close_preserves_single_resolution (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_db_lock_contention_second_writer_waits_or_denies (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_disk_full_simulated_via_commit_failure (tests.test_forge_probatio_fault.TestProbatioFault)
+Simulate disk-full: force OperationalError on commit mid-close → no silent success. ... ERROR
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py:817: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/probatio-diskfull-hnlk_m_9'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_outbox_duplicate_delivery_idempotent (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_revoke_then_execute_denied (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_governance_privilege_does_not_auto_disclose (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial)
+FORGE founder status must not imply Prisma private read without grant. ... ok
+test_grant_then_revoke_denies (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_live_partial_boundary_recorded (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_mac_tamper_rejected (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_outsider_private_denied (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_verify_does_not_leak_body (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+
+======================================================================
+ERROR: test_disk_full_simulated_via_commit_failure (tests.test_forge_probatio_fault.TestProbatioFault)
+Simulate disk-full: force OperationalError on commit mid-close → no silent success.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dangzihao/Veltrix-Forge/tests/test_forge_probatio_fault.py", line 197, in test_disk_full_simulated_via_commit_failure
+    conn.commit = boom_commit  # type: ignore[method-assign]
+AttributeError: 'sqlite3.Connection' object attribute 'commit' is read-only
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.615s
+
+FAILED (errors=1)

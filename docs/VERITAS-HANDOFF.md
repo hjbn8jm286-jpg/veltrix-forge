@@ -1,28 +1,55 @@
-# VERITAS Handoff — FORGE NATIVITAS INTEGRATION STANDBY
+# VERITAS Handoff — FORGE PROBATIO Research Candidate
 
-## Formally accepted freeze
+## Official freeze (unchanged — do not replace without approval)
 
 | Field | Value |
-|-------|--------|
-| Branch | `forge-nativitas` |
-| Candidate | `5342b1322eaff5ca39fd0eb62b40ff8782169eec` |
-| Pin | `bff9f528241fce9251654b8d3424b4bc714625ae` |
-| Hub memory (5A) | `65f10b9040463245` |
-| Dependency request | `#294` |
-| Handoff | `#295` |
+|---|---|
+| Branch / tag context | forge-nativitas |
+| Commit | `5342b13` |
+| Pin | `bff9f52` |
+| Phase5B | STANDBY |
+| Phase6 EVOLUTIO | not started |
+| production_clearance | false |
+| live_market | 0 |
 
-Phase **5A = PASS**. Phase **5B = STANDBY**. Active Host R&D **stopped**.
+## Research candidate (PROBATIO)
 
-## Gate accounting
+| Field | Value |
+|---|---|
+| Branch | `forge-maxima-probatio` |
+| Parent / MAXIMA baseline | `15d2c3e` |
+| Hub note | #304 |
+| Purpose | Formal invariants, model check, concurrency, fault, property, A/B/C schemes |
 
-**84/84 chapter gates** = 15+22+25+22 inside **4** historical unittest methods. Not 84 TestCases.
+## Acceptance request
 
-## Status locks
+Request **independent VERITAS review** of the PROBATIO research freeze tip on `forge-maxima-probatio`.
 
-Prisma `LIVE_PARTIAL` · Persona `INTERFACE_ONLY` · VHub `BLOCKED` · Native EL0/IPC/GUI `BLOCKED` · Engineering Center `BLOCKED` · `ecosystem_closed_loop_pass=false` · `production_clearance=false` · `live_market=0`.
+**Do not** promote this tip over `5342b13` until VERITAS approval.
 
-## Resume
+## Deliverables checklist
 
-Only after CONVERGENTIA UNIFICATIO delivers fixed VOS candidate and requested interfaces; then NATIVITAS Ch.19 native acceptance with separate EL0/IPC/GUI/Prisma/business judgments. No Host silent fallback. No Phase6 until authorized.
+- [x] PROBATIO-FORMAL-SPEC.md
+- [x] GOVERNANCE-STATE-MACHINE.md
+- [x] INVARIANT-IMPLEMENTATION-MATRIX.md
+- [x] LINEARIZABILITY-REPORT.md
+- [x] MODEL-CHECKING-REPORT.md
+- [x] COUNTEREXAMPLE-LEDGER.md
+- [x] CROSS-SERVICE-TRANSACTION-SPEC.md
+- [x] FAULT-INJECTION-REPORT.md
+- [x] PROPERTY-TEST-REPORT.md
+- [x] ARCHITECTURE-BENCHMARK.md
+- [x] SECURITY-HARDENING-DIFF.md
+- [x] FULL-REGRESSION-REPORT.md
+- [x] VERITAS-HANDOFF.md
+- [x] Models under `probatio/models/`
+- [x] Tests under `tests/test_forge_probatio_*.py`
+- [x] Evidence + SHA256SUMS under `evidence/probatio/`
 
-See `docs/INTEGRATION-STANDBY.md` and `docs/NATIVE-DEPENDENCY-REQUEST.md`.
+## Explicit non-claims
+
+- Not a full-system mathematical proof.
+- TLC not executed.
+- Prisma LIVE_PARTIAL only; matrix PASS = false.
+- No Native Phase5B/6 start.
+- No Host product surface expansion beyond research verification.

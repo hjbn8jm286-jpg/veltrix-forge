@@ -1,0 +1,11 @@
+test_dup_vote_model (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_initial_invariants_hold (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_model_counterexample_maps_to_forge (tests.test_forge_probatio_model.TestProbatioModel)
+G4 tamper: model denies execute; FORGE must deny similarly. ... ok
+test_model_explore_pass (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_random_seeds (tests.test_forge_probatio_property.TestProbatioProperty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.429s
+
+OK

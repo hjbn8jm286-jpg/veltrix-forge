@@ -1,0 +1,31 @@
+{
+  "tool": "probatio-python-bfs",
+  "tool_version": "0.1.0",
+  "assumptions": [
+    "single forum abstract model",
+    "founder_decide close uses founder_approve flag",
+    "no wall-clock deadlines modeled",
+    "Prisma/VHub/Native external effects out of scope (see CROSS-SERVICE-TRANSACTION-SPEC)"
+  ],
+  "states_explored": 3005,
+  "transitions_attempted": 7055,
+  "max_depth": 10,
+  "max_states": 3000,
+  "invariant_failures_during_search": 0,
+  "search_counterexamples": [],
+  "attack_unexpected_accepts": [],
+  "invariants_checked": [
+    "I1",
+    "I4",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "E1",
+    "D1",
+    "R1",
+    "R2",
+    "P2"
+  ],
+  "result": "PASS"
+}

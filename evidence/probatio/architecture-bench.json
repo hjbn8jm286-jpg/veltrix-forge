@@ -1,0 +1,32 @@
+{
+  "A_sqlite_ipc_facade": {
+    "n": 30,
+    "elapsed_s": 0.001876,
+    "ops_per_s": 47968.02,
+    "writes_counted": 90,
+    "size_bytes": 20480,
+    "conflict_denies": 2,
+    "rebuild_ok": null,
+    "prisma_live": null
+  },
+  "B_event_sourced": {
+    "n": 30,
+    "elapsed_s": 0.051189,
+    "ops_per_s": 1758.19,
+    "writes_counted": 90,
+    "size_bytes": 40960,
+    "conflict_denies": 2,
+    "rebuild_ok": true,
+    "prisma_live": null
+  },
+  "C_prisma_index": {
+    "n": 30,
+    "elapsed_s": 0.640364,
+    "ops_per_s": 140.55,
+    "writes_counted": 150,
+    "size_bytes": 57030,
+    "conflict_denies": 2,
+    "rebuild_ok": null,
+    "prisma_live": true
+  }
+}

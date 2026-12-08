@@ -1,0 +1,36 @@
+test_multiprocess_close_single_resolution (tests.test_forge_probatio_multiprocess.TestProbatioMultiprocess) ... ok
+test_multiprocess_execute_single_effect (tests.test_forge_probatio_multiprocess.TestProbatioMultiprocess) ... ok
+test_bench_three_schemes (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_event_chain_detects_tamper (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_outbox_idempotent_enqueue (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_corrupt_resolution_row_denied_on_execute (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_crash_after_close_preserves_single_resolution (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_db_lock_contention_second_writer_waits_or_denies (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_disk_full_simulated_via_readonly_db_file (tests.test_forge_probatio_fault.TestProbatioFault)
+Simulate write failure: make DB readonly mid-flight → no silent success. ... ERROR
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py:817: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/var/folders/p0/4mydp2x97t904qgfrpg4s3y00000gn/T/probatio-ro-3bh04cd2'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_outbox_duplicate_delivery_idempotent (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_revoke_then_execute_denied (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+
+======================================================================
+ERROR: test_disk_full_simulated_via_readonly_db_file (tests.test_forge_probatio_fault.TestProbatioFault)
+Simulate write failure: make DB readonly mid-flight → no silent success.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dangzihao/Veltrix-Forge/tests/test_forge_probatio_fault.py", line 200, in test_disk_full_simulated_via_readonly_db_file
+    eng2 = ForumEngine(Path(tmp.name) / "n", node_id="probatio-ro")
+  File "/Users/dangzihao/Veltrix-Forge/forge/engine.py", line 63, in __init__
+    self.dominium = DominiumEngine(data_dir / "foedus-node", node_id=self.node_id)
+  File "/Users/dangzihao/Veltrix-Federation-Foedus/veltrix-federation/foedus/veltrix_foedus/engine.py", line 52, in __init__
+    self.genesis_store = GenesisStore(data_dir / "genesis.sqlite3")
+  File "/Users/dangzihao/Veltrix-Federation-Foedus/veltrix-federation/genesis/veltrix_genesis/store.py", line 130, in __init__
+    self._init()
+  File "/Users/dangzihao/Veltrix-Federation-Foedus/veltrix-federation/genesis/veltrix_genesis/store.py", line 143, in _init
+    conn.execute(
+sqlite3.OperationalError: attempt to write a readonly database
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.844s
+
+FAILED (errors=1)

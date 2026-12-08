@@ -1,0 +1,12 @@
+{
+  "freeze": "57c5aa979d755a3119dc63cbc8a5bdafae018a78",
+  "full_prisma_permission_matrix_pass": false,
+  "live_partial": true,
+  "exercised": [
+    "private_outsider_deny",
+    "grant_revoke",
+    "verify_no_body_leak",
+    "mac_tamper",
+    "gov_privilege_no_auto_disclose"
+  ]
+}
