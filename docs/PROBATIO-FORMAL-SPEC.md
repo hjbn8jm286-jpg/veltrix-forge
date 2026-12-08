@@ -1,6 +1,6 @@
 # PROBATIO Formal Specification
 
-**Branch:** `forge-maxima-probatio`  
+**Branch:** `forge-maxima-probatio` @ `6efb564`  
 **Research baseline:** `15d2c3e`  
 **Official NATIVITAS freeze (unchanged):** `5342b13` / pin `bff9f52`  
 **Hub note:** #304  

@@ -6,7 +6,7 @@
 |---|---|
 | `5342b13` / `bff9f52` | Official NATIVITAS freeze — **not replaced** |
 | `15d2c3e` | MAXIMA research baseline (parent of this work) |
-| `forge-maxima-probatio` tip | PROBATIO research candidate (this commit) |
+| `forge-maxima-probatio` tip | PROBATIO research candidate `6efb564` |
 
 ## Hardening / verification added on research branch
 

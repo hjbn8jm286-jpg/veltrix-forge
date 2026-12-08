@@ -17,6 +17,7 @@
 | Field | Value |
 |---|---|
 | Branch | `forge-maxima-probatio` |
+| Research tip | `6efb564` |
 | Parent / MAXIMA baseline | `15d2c3e` |
 | Hub note | #304 |
 | Purpose | Formal invariants, model check, concurrency, fault, property, A/B/C schemes |
