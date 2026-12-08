@@ -30,5 +30,6 @@
   "runtime": "Host Python + SQLite (NOT Native LIVE)",
   "production_clearance": false,
   "live_market": 0,
-  "disk_free_approx_GiB": 27
+  "disk_free_approx_GiB": 27,
+  "candidate_commit": "5342b1322eaff5ca39fd0eb62b40ff8782169eec"
 }
