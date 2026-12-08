@@ -1,7 +1,8 @@
-"""FORGE ForumEngine — Phase 1 Genesis host implementation.
+"""FORGE ForumEngine — Phase 1 Genesis + Phase 2 Constitutio host implementation.
 
 Forum ID ≠ Domain ID. Domains come from FOEDUS DominiumEngine.
 Parent domain governance ≠ forum content decrypt.
+Governance (CONSTITUTIO) ≠ decrypt / crypto-boundary mutation.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from . import (
     GOVERNANCE,
     MEMBER_ROLES,
 )
+from .constitutio import ConstitutioService
 from .errors import Forbidden, NotFound, ValidationError
 from .paths import ensure_foedus_on_path
 from .store import ForumStore
@@ -64,6 +66,7 @@ class ForumEngine:
         self._keys: dict[str, bytes] = {}
         self._key_dir = data_dir / "key_envelopes"
         self._key_dir.mkdir(exist_ok=True)
+        self.gov = ConstitutioService(self)
 
     def close(self) -> None:
         self.store.close()
@@ -121,18 +124,15 @@ class ForumEngine:
         content_key = new_key_material()
         key_hash = key_fingerprint(content_key)
         now = utc_now()
-        charter = {
-            "schema": "forge-constitutio/0.1",
-            "purpose": purpose,
-            "membership": admission,
-            "content_rules": "real_posts_only",
-            "governance": governance_mode,
-            "disclosure": "visibility=" + visibility,
-            "exit": "revoke_then_deny",
-            "dissolve": "authorized_export_then_seal",
-            "forum_id": forum_id,
-            "domain_id": domain["domain_id"],
-        }
+        charter = self.gov.default_charter(
+            purpose=purpose,
+            governance_mode=governance_mode,
+            admission=admission,
+            forum_id=forum_id,
+            domain_id=domain["domain_id"],
+        )
+        charter["disclosure"] = "visibility=" + visibility
+        charter["content_rules"] = "real_posts_only"
         sig = key_fingerprint((dumps(charter) + actor.principal_id).encode())
         service_addr = f"forge://{self.node_id}/{forum_id}"
 
@@ -293,7 +293,10 @@ class ForumEngine:
         ).fetchone()
         if not row:
             raise NotFound("join request not found")
-        if not self._is_forum_member(row["forum_id"], actor.principal_id, roles=("founder", "admin")):
+        if not (
+            self._is_forum_member(row["forum_id"], actor.principal_id, roles=("founder", "admin", "governor"))
+            or self.gov.assert_delegation_active(row["forum_id"], actor.principal_id, "approve_members")
+        ):
             raise Forbidden("not an approver")
         forum = self.get_forum(row["forum_id"])
         # Approve pending FOEDUS request if any
@@ -530,7 +533,13 @@ class ForumEngine:
         forum = self.get_forum(forum_id)
         version = int(forum["charter_version"]) + 1
         now = utc_now()
-        merged = {**body, "forum_id": forum_id, "domain_id": forum["domain_id"], "schema": "forge-constitutio/0.1"}
+        merged = {
+            **body,
+            "forum_id": forum_id,
+            "domain_id": forum["domain_id"],
+            "schema": "forge-constitutio/0.2",
+            "governance_mode": body.get("governance_mode", forum["governance_mode"]),
+        }
         sig = key_fingerprint((dumps(merged) + actor.principal_id + str(version)).encode())
         self.store.conn().execute(
             "INSERT INTO forum_charters(forum_id, version, body, signature, authored_by, created_at) VALUES(?,?,?,?,?,?)",
@@ -540,9 +549,9 @@ class ForumEngine:
             "UPDATE forums SET charter_version=?, updated_at=? WHERE forum_id=?",
             (version, now, forum_id),
         )
-        self._audit(forum_id, "charter.published", actor.principal_id, {"version": version})
+        self._audit(forum_id, "charter.published", actor.principal_id, {"version": version, "auth_source": "founder_publish"})
         self.store.conn().commit()
-        return {"forum_id": forum_id, "version": version, "signature": sig}
+        return {"forum_id": forum_id, "version": version, "signature": sig, "authored_by": actor.principal_id}
 
     # ----- lifecycle -----
     def archive_forum(self, actor, forum_id: str) -> dict[str, Any]:

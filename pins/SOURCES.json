@@ -1,13 +1,43 @@
 {
   "product": "FORGE",
   "not": "V-Lens PluginForge",
-  "branch": "forge-genesis",
-  "phase": "0+1",
+  "branch": "forge-constitutio",
+  "phase": "2-CONSTITUTIO",
+  "genesis_freeze": "5843e3b25aa7b9402d90c461b47fa919a33cdbbd",
+  "hub_decision": "ff4dca49269a85e8",
+  "hub_handoff": 258,
   "foedus_federation": "/Users/dangzihao/Veltrix-Federation-Foedus/veltrix-federation",
+  "foedus_commit": "7f48609177492b72d3a5a94158dc64e9c0fd8683",
   "foedus_seed": "federation-foedus@7f48609",
+  "foedus_readonly": true,
+  "foedus_source_hashes": {
+    "__init__.py": "eec2c91cae57f31561633d2bcce7d89cb73c1aca04f16fec0d1cb118c4b5d52a",
+    "engine.py": "544d39f5daf686a5e667ef53226fa3cc45895e6fe23f643d2e31b1ea7aeadb42"
+  },
+  "foedus_capabilities": {
+    "has_DominiumEngine": true,
+    "has_create_root": true,
+    "has_create_child": true,
+    "has_approve_join": true,
+    "has_revoke_member": true,
+    "has_set_lifecycle": true
+  },
+  "forge_source_hashes_precommit": {
+    "forge/__init__.py": "aff7199349b031e4792ef14e79305deb9398dd0933bbaeb09cf6dff26f9d764c",
+    "forge/constitutio.py": "1e4cce90ddf43141200130834a5029079b6c4d80591ba1560bf397b1d8724d31",
+    "forge/engine.py": "d5305f4f1e752c3c4346256f938777eea24fd02bd2f44ddbd8a150cd592233ce",
+    "forge/errors.py": "77c3f2bd4e86f347a5aa701aad9f86fbf316740d754ac530bbf2abcda32d69d5",
+    "forge/paths.py": "81721b1fd3a02784a126512bfb0276588750bbc8aafcb534c88867973bedea4a",
+    "forge/store.py": "2359015dfa5eae94eb527c7d450e21b9f8752a40f059bab4baf05c7ec68be870",
+    "forge/vault.py": "537b547ea5b5cf870449d8d5bd397b7b4aed96f374b68af2fb76aab360e079f4",
+    "tests/test_forge_constitutio_e2e.py": "768c5bf9665b3f060ea3c48fd8da9bfe9085f2cbccd2ee252faa8abcff2f4c3a",
+    "tests/test_forge_genesis_e2e.py": "c097d6efa2e697e4cf60918e4b9bcafb3e61257546dc0ac5a9cb6c7cccc23f53"
+  },
   "pluginforge_path": "/Users/dangzihao/Documents/ChatGPT/ScreenLens/Forge",
   "pluginforge_version": "0.0.4",
   "notion_forge": "4302cd1b-44df-813d-8257-d60dee10e0ce",
+  "disk_free_approx_GiB": 12,
+  "runtime": "Host Python + SQLite (NOT Native)",
   "production_clearance": false,
   "live_market": 0
 }

@@ -1,0 +1,10 @@
+FORGE Phase2 CONSTITUTIO Chapter23+Chapter30 regression
+branch=forge-constitutio
+genesis_freeze=5843e3b25aa7b9402d90c461b47fa919a33cdbbd
+foedus=7f48609177492b72d3a5a94158dc64e9c0fd8683
+chapter23=22/22 PASS
+chapter30=15/15 PASS (re-run)
+runtime=Host Python+SQLite NOT Native
+production_clearance=false
+live_market=0
+retest=python3 -B -m unittest tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v

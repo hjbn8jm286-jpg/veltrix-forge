@@ -114,6 +114,87 @@ CREATE TABLE IF NOT EXISTS key_sessions (
   forum_id TEXT PRIMARY KEY,
   note TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS proposals (
+  proposal_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  body TEXT NOT NULL,
+  body_hash TEXT NOT NULL,
+  charter_version INTEGER NOT NULL,
+  proposer_id TEXT NOT NULL,
+  decision_rule TEXT NOT NULL,
+  quorum REAL NOT NULL,
+  pass_ratio REAL NOT NULL,
+  deadline_at TEXT NOT NULL,
+  voter_snapshot TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  closed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS votes (
+  vote_id TEXT PRIMARY KEY,
+  proposal_id TEXT NOT NULL,
+  principal_id TEXT NOT NULL,
+  choice TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  withdrawn_at TEXT,
+  UNIQUE(proposal_id, principal_id)
+);
+CREATE TABLE IF NOT EXISTS resolutions (
+  resolution_id TEXT PRIMARY KEY,
+  proposal_id TEXT NOT NULL UNIQUE,
+  forum_id TEXT NOT NULL,
+  charter_version INTEGER NOT NULL,
+  tally TEXT NOT NULL,
+  status TEXT NOT NULL,
+  execution_status TEXT NOT NULL,
+  execution_evidence TEXT,
+  created_at TEXT NOT NULL,
+  executed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS delegations (
+  delegation_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  grantor_id TEXT NOT NULL,
+  grantee_id TEXT NOT NULL,
+  scope TEXT NOT NULL,
+  expires_at TEXT,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  revoked_at TEXT
+);
+CREATE TABLE IF NOT EXISTS content_actions (
+  action_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  target_type TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  action TEXT NOT NULL,
+  actor_id TEXT NOT NULL,
+  reason TEXT,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS appeals (
+  appeal_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  action_id TEXT NOT NULL,
+  appellant_id TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  decided_at TEXT,
+  decided_by TEXT,
+  decision TEXT
+);
+CREATE TABLE IF NOT EXISTS notify_outbox (
+  notify_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  event_kind TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 """
 
 

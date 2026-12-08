@@ -1,7 +1,26 @@
-# Security Report (Phase 1)
+# SECURITY-REPORT — FORGE Phase 2 CONSTITUTIO
 
-Covered in E2E: unauthorized private read, credential replay after revoke, catalog privacy, no default decrypt export, dissolve seal.
+## Covered adversarial paths (with real Forbidden failures)
 
-Deferred adversarial suite (ch.31): spam, attachment malware, AI injection, disk-full, cross-forum leak fuzz — not claimed.
+| Attack | Result |
+|--------|--------|
+| Impersonate governor via outsider propose | Denied (not member) |
+| Forge membership / cross-forum vote | Denied (snapshot / membership) |
+| Malicious `grant_decrypt` proposal | Denied (FORBIDDEN_PROPOSAL_KINDS) |
+| Duplicate vote | Denied |
+| Expired vote | Denied at cast after deadline |
+| Unauthorized charter revise (founder mode member) | Denied |
+| Privilege escalation via forbidden scopes | Denied at delegate |
+| Cross-forum permission leak (read/decrypt) | Denied |
+| Concurrent / duplicate resolution exec | Second exec Denied; SQLite IMMEDIATE |
+| Old charter drift at execute | Denied (reconfirm) |
+| Revoked member revival via snapshot | Snapshot does not restore current rights |
+| Unauthorized dissolve | Still requires founder + confirm on engine path |
+| Partial write / crash | Rollback on execute exception; status consistency gate 22 |
 
-Seal: prototype HMAC-XOR, migrate to AES-GCM before any production claim.
+## Explicit non-claims
+
+- Not Native HSM.  
+- Not cross-node Foedus soak.  
+- Disk ~12GiB free remaining — no full Native clone.  
+- `production_clearance=false`, `live_market=0`.

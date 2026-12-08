@@ -1,0 +1,7 @@
+test_chapter23_twenty_two_gates (tests.test_forge_constitutio_e2e.TestForgeConstitutioE2E) ... ok
+test_chapter30_two_forums_fifteen_gates (tests.test_forge_genesis_e2e.TestForgeGenesisE2E) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.088s
+
+OK
