@@ -1,14 +1,15 @@
-# FULL-REGRESSION-REPORT — Phase 3
+# FULL-REGRESSION-REPORT — Phase 4
 
 ```bash
-cd ~/Veltrix-Forge
-python3 -B -m unittest tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v
+python3 -B -m unittest tests.test_forge_intelligentia_e2e tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v
 ```
 
 | Suite | Result |
 |-------|--------|
-| FOEDERATIO Ch22 | 25/25 PASS (local dual-host; no WAN claim) |
-| CONSTITUTIO Ch23 | 22/22 PASS (re-run) |
-| GENESIS Ch30 | 15/15 PASS (re-run) |
+| INTELLIGENTIA Ch27 | 22/22 |
+| FOEDERATIO Ch22 | 25/25 |
+| CONSTITUTIO Ch23 | 22/22 |
+| GENESIS Ch30 | 15/15 |
+| Total | 84/84 re-run on this candidate |
 
-Baseline: constitutio `@0a37af9` / pin `008df94`. FOEDUS `7f48609` readonly.
+Baseline foederatio `@f57e838` / pin `6ce2903`.

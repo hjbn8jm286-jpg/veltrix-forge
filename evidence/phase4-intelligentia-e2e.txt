@@ -1,0 +1,11 @@
+FORGE Phase4 INTELLIGENTIA
+branch=forge-intelligentia
+foederatio_freeze=f57e838
+prisma_freeze=57c5aa9
+chapter27=22/22 PASS
+regressions=25+22+15 PASS
+ecosystem_closed_loop_pass=false
+engineering_center_8775=BLOCKED
+production_clearance=false
+live_market=0
+retest=python3 -B -m unittest tests.test_forge_intelligentia_e2e tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v

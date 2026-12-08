@@ -25,6 +25,7 @@ from . import (
 from .constitutio import ConstitutioService
 from .errors import Forbidden, NotFound, ValidationError
 from .foederatio import FoederatioService
+from .intelligentia import IntelligentiaService
 from .paths import ensure_foedus_on_path
 from .store import ForumStore
 from .vault import dumps, key_fingerprint, new_key_material, unwrap_payload, wrap_payload
@@ -69,6 +70,7 @@ class ForumEngine:
         self._key_dir.mkdir(exist_ok=True)
         self.gov = ConstitutioService(self)
         self.foed = FoederatioService(self)
+        self.intel = IntelligentiaService(self)
 
     def close(self) -> None:
         self.foed.close()

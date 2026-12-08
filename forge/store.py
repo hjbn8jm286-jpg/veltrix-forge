@@ -273,6 +273,112 @@ CREATE TABLE IF NOT EXISTS fed_credentials (
   issued_at TEXT NOT NULL,
   revoked_at TEXT
 );
+CREATE TABLE IF NOT EXISTS entities (
+  entity_id TEXT PRIMARY KEY,
+  entity_type TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  controller_ref TEXT,
+  capability_claim TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS entity_members (
+  member_id TEXT PRIMARY KEY,
+  entity_id TEXT NOT NULL,
+  forum_id TEXT NOT NULL,
+  domain_id TEXT NOT NULL,
+  entity_type TEXT NOT NULL,
+  controller_ref TEXT,
+  role TEXT NOT NULL,
+  capability_claim TEXT NOT NULL,
+  status TEXT NOT NULL,
+  expires_at TEXT,
+  created_at TEXT NOT NULL,
+  revoked_at TEXT,
+  UNIQUE(entity_id, forum_id)
+);
+CREATE TABLE IF NOT EXISTS cognitio_objects (
+  knowledge_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  source_entity_id TEXT NOT NULL,
+  source_member_id TEXT,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  evidence_refs TEXT NOT NULL,
+  scope TEXT NOT NULL,
+  verify_state TEXT NOT NULL,
+  info_rights TEXT NOT NULL,
+  expires_at TEXT,
+  prisma_ref TEXT,
+  evolutio_ref TEXT,
+  parent_knowledge_id TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cognitio_views (
+  view_id TEXT PRIMARY KEY,
+  knowledge_id TEXT NOT NULL,
+  forum_id TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  stance TEXT NOT NULL,
+  argument TEXT NOT NULL,
+  evidence_refs TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS research_workspaces (
+  workspace_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  problem TEXT NOT NULL,
+  status TEXT NOT NULL,
+  member_scope TEXT NOT NULL,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS research_tasks (
+  task_id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL,
+  forum_id TEXT NOT NULL,
+  event_key TEXT NOT NULL UNIQUE,
+  kind TEXT NOT NULL,
+  input_digest TEXT NOT NULL,
+  status TEXT NOT NULL,
+  result TEXT,
+  evidence TEXT,
+  created_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS entity_reports (
+  report_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  origin TEXT NOT NULL,
+  publisher_id TEXT NOT NULL,
+  executor_ref TEXT,
+  source_refs TEXT NOT NULL,
+  verifier_ref TEXT,
+  body TEXT NOT NULL,
+  body_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS resource_budgets (
+  forum_id TEXT PRIMARY KEY,
+  run_limit INTEGER NOT NULL,
+  runs_used INTEGER NOT NULL,
+  storage_bytes_limit INTEGER NOT NULL,
+  storage_bytes_used INTEGER NOT NULL,
+  model_calls_limit INTEGER NOT NULL,
+  model_calls_used INTEGER NOT NULL,
+  note TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS injection_denials (
+  denial_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  actor_id TEXT,
+  reason TEXT NOT NULL,
+  snippet TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 """
 
 
