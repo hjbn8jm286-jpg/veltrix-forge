@@ -1,0 +1,13 @@
+{
+  "product": "FORGE",
+  "not": "V-Lens PluginForge",
+  "branch": "forge-genesis",
+  "phase": "0+1",
+  "foedus_federation": "/Users/dangzihao/Veltrix-Federation-Foedus/veltrix-federation",
+  "foedus_seed": "federation-foedus@7f48609",
+  "pluginforge_path": "/Users/dangzihao/Documents/ChatGPT/ScreenLens/Forge",
+  "pluginforge_version": "0.0.4",
+  "notion_forge": "4302cd1b-44df-813d-8257-d60dee10e0ce",
+  "production_clearance": false,
+  "live_market": 0
+}

@@ -1,0 +1,24 @@
+FORGE Phase1 Chapter30 E2E
+forum_a=frm_7d23f69ea8f865db domain_a=a99333c7-35fc-4923-9424-eafe11144d94
+forum_b=frm_e2f0232da7e2eaf2 domain_b=e29413e1-ca69-4428-a91a-c6a96e179827
+gates_passed=15/15
+10_revoke=True
+11_old_cred_rejected=True
+12_cold_reopen=True
+13_restore_members=True
+14_revoked_stays_dead=True
+15_archive_dissolve=True
+1_create_two=True
+2_independent_rules=True
+3_independent_keys=True
+4_membership=True
+5_topic=True
+6_reply=True
+7_edit_history=True
+8_private_rejects=True
+9_no_default_decrypt=True
+production_clearance=false
+live_market=0
+not_pluginforge=true
+foedus_cross_node=BLOCKED_not_claimed
+native_vos_client=NOT_IN_PHASE1
