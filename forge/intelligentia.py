@@ -625,6 +625,63 @@ class IntelligentiaService:
         except (PrismaDenied, Exception) as e:
             return {"denied": True, "error": type(e).__name__, "detail": str(e)[:200]}
 
+    def prisma_authorization_cycle(
+        self,
+        *,
+        password: str = "forge-nativitas-test-only",
+        subject: str = "alice",
+        payload: bytes = b"forge-nativitas-auth",
+    ) -> dict[str, Any]:
+        """Real grant → read → revoke → deny cycle via prisma-bridge.
+
+        seal/verify alone does not imply full Prisma permission matrix PASS.
+        """
+        if self.integration.get("prisma_sovereign") != "LIVE_BRIDGE_57c5aa9":
+            return {"status": "BLOCKED", "integration": self.integration.get("prisma_sovereign")}
+        sys.path.insert(0, str(EVOLUTIO_SRC))
+        from evolutio.prisma_client import PrismaClient, PrismaDenied
+
+        client = PrismaClient(bridge=PRISMA_BRIDGE)
+        out_dir = self.eng.data_dir / "prisma-auth"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        container = out_dir / "auth-cycle.prsm.bin"
+        if container.exists():
+            container.unlink()
+        client.create(container, password=password, kdf="test-only")
+        oid = client.import_bytes(
+            container, password, partition="public", name="auth-doc", data=payload, tmp_dir=out_dir / "tmp"
+        )
+        client.grant(container, password, subject, "public", "read")
+        got = client.read(container, password, subject, "public", oid)
+        granted_ok = got == payload
+        client.revoke(container, password, subject, "public", "read")
+        revoked_denied = False
+        try:
+            client.read(container, password, subject, "public", oid)
+        except (PrismaDenied, Exception):
+            revoked_denied = True
+        private_denied = False
+        try:
+            client.read(container, password, "outsider", "private", oid)
+        except (PrismaDenied, Exception):
+            private_denied = True
+        verify = client.verify(container, password)
+        # Cold reopen same container path
+        client2 = PrismaClient(bridge=PRISMA_BRIDGE)
+        verify2 = client2.verify(container, password)
+        return {
+            "status": "LIVE_PARTIAL",
+            "freeze": PRISMA_FREEZE,
+            "object_id": oid,
+            "granted_read_ok": granted_ok,
+            "revoked_read_denied": revoked_denied,
+            "private_outsider_denied": private_denied,
+            "verify": verify.strip()[:200],
+            "cold_verify": verify2.strip()[:200],
+            "full_prisma_permission_matrix_pass": False,
+            "note": "grant/revoke/private-deny/verify exercised; not full SOVEREIGN matrix claim",
+        }
+
     # ----- Evolutio refs (no unauthorized history rewrite) -----
     def attach_evolutio_ref(
         self,

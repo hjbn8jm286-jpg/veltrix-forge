@@ -1,0 +1,15 @@
+FORGE Phase5A NATIVITAS READINESS
+branch=forge-nativitas
+intelligentia_freeze=2043cd78fd664be9fa91da3be645accb96ca7109
+intelligentia_pin=f40a204104f051f000abb7ea4af8bf1e27074d1e
+gate_stats=84 chapter gates across 4 unittest methods (15+22+25+22); not 84 TestCase methods
+phase5a_readiness=PASS
+historical_gates=84/84 PASS re-run
+nativitas_5b=STANDBY
+native_el0=BLOCKED native_ipc=BLOCKED native_gui=BLOCKED
+prisma_auth_cycle=LIVE_PARTIAL freeze=57c5aa9
+engineering_center_8775=BLOCKED
+cross_node_qemu_wan=BLOCKED
+production_clearance=false
+live_market=0
+retest=python3 -B -m unittest tests.test_forge_nativitas_5a tests.test_forge_intelligentia_e2e tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v

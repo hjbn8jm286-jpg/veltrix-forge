@@ -3,16 +3,19 @@
 Phase 0/1 host candidate. Reuses FOEDUS Dominium; does not rebuild federation.
 """
 
-__version__ = "0.4.0-forge-intelligentia"
+__version__ = "0.5.0-forge-nativitas-5a"
 __product__ = "FORGE"
 __not_pluginforge__ = True
-__phase__ = "PHASE4-INTELLIGENTIA"
+__phase__ = "PHASE5A-NATIVITAS-READINESS"
 __genesis_freeze__ = "5843e3b25aa7b9402d90c461b47fa919a33cdbbd"
 __constitutio_freeze__ = "0a37af91927e3ac4801560aaa5d9645f20ccc536"
 __constitutio_pin__ = "008df946c8eecbd50072eb0dad233ee952f6e385"
 __foederatio_freeze__ = "f57e8386dd11e225ef2fe1f156fddf1f37ee985e"
 __foederatio_pin__ = "6ce2903353d3bac4394f1981f13c8b650828d01a"
+__intelligentia_freeze__ = "2043cd78fd664be9fa91da3be645accb96ca7109"
+__intelligentia_pin__ = "f40a204104f051f000abb7ea4af8bf1e27074d1e"
 __prisma_freeze__ = "57c5aa979d755a3119dc63cbc8a5bdafae018a78"
+__nativitas_5b__ = "STANDBY"
 
 FORUM_VISIBILITY = ("public", "restricted", "private")
 FORUM_KINDS = (

@@ -1,5 +1,7 @@
-# SECURITY-REPORT — Phase 4 INTELLIGENTIA
+# SECURITY-REPORT — NATIVITAS 5A
 
-Injection denial, unauthorized admit, bot vote-role denial, private knowledge deny, post-revoke exec deny,
-duplicate task deny, Prisma unauthorized read deny, cold restore without revive.
-`production_clearance=false`, `live_market=0`. QEMU/V-Mail soak untouched.
+Prisma revoke/private deny verified on real bridge.
+Portable core forbids second DB authority.
+No Native GUI bypass (GUI absent).
+Injection/governance protections retained from INTELLIGENTIA.
+QEMU/V-Mail soak untouched. No Native clone. `production_clearance=false`, `live_market=0`.

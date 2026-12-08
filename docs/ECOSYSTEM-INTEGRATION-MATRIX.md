@@ -1,14 +1,16 @@
-# Ecosystem Integration Matrix
+# Ecosystem Integration Matrix — Phase 5A
 
-| Dependency | Status |
-|------------|--------|
-| FOEDUS 7f48609 | LIVE readonly |
-| Prisma 57c5aa9 bridge | LIVE seal/verify in FORGE tests |
-| Evolutio Genome | LIVE path-import refs |
-| V-Lens :7888 | LIVE health probe only |
-| Persona/UER | INTERFACE_ONLY |
-| VHub | BLOCKED_NO_WORKSPACE |
-| VTX | INTERFACE_ONLY local counters |
-| V-Mail | INTERFACE_ONLY |
-| Engineering Center :8775 | BLOCKED |
-| cross_node_qemu_wan | BLOCKED |
+| Dependency | Pin / Probe | FORGE status |
+|------------|-------------|--------------|
+| Intelligentia freeze | 2043cd7 / f40a204 | accepted |
+| FOEDUS | historical 7f48609; regression HEAD 9955203 (ancestor) readonly | LIVE path-import |
+| Prisma | 57c5aa9 bridge | LIVE_PARTIAL auth cycle |
+| Evolutio | HEAD 4d639f7 observed | LIVE path-import refs |
+| Application Fabric | HEAD 9961426 observed | modules spec only; 3B BLOCKED |
+| Persona | persona-core present | INTERFACE_ONLY |
+| VHub | not found | BLOCKED |
+| V-Lens | :7888 health | LIVE_PROBE ≠ business |
+| V-Mail / Bridge SBA | soak active / bridge reserved | INTERFACE_ONLY / BLOCKED |
+| cross_node_qemu_wan | — | BLOCKED |
+| Engineering Center | :8775 | BLOCKED |
+| Native EL0/IPC/GUI | — | BLOCKED (5B standby) |

@@ -1,20 +1,22 @@
-# VERITAS Handoff — FORGE Phase 4 INTELLIGENTIA
+# VERITAS Handoff — FORGE Phase 5A NATIVITAS READINESS
 
 ## Candidate
 
-`~/Veltrix-Forge` branch `forge-intelligentia` — Host Python+SQLite (not Native).
+- Branch `forge-nativitas`
+- Accepts INTELLIGENTIA `@2043cd7` / pin `f40a204`
+- Phase: **5A READINESS**; **5B STANDBY**
 
 ## Claims
 
-- Ch27 22/22 deterministic intelligentia PASS
-- Prisma live bridge seal/deny on freeze 57c5aa9 (when bridge present)
-- Historical 62+ gates re-run PASS (Ch22/23/30)
+- Portable core boundary map without Host rewrite
+- Prisma grant/revoke/private-deny/verify LIVE_PARTIAL on freeze 57c5aa9
+- Historical 84 chapter gates re-run PASS (4 methods); plus 5A readiness test
+- CONVERGENTIA dependency request filed via Hub
 
 ## Non-claims
 
-- Persona/VHub/V-Lens closed-loop PASS
-- WAN/QEMU federation
+- Native EL0 / IPC / GUI / business closed-loop
+- Persona / VHub / V-Lens business E2E PASS
 - Engineering Center sync success
-- production_clearance / live_market / Native
-
-Phase5 NATIVITAS not started.
+- cross_node_qemu_wan
+- production_clearance / live_market / Phase6 EVOLUTIO
