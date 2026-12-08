@@ -1,0 +1,24 @@
+test_G1_G2_duplicate_and_outsider_vote (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G3_sequential_double_close_rejected (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G4_G5_body_tamper_and_double_execute (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G6_forbidden_proposal_kinds (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_I1_forum_ne_domain (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_I4_private_absent_from_discovery (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_T1_quorum_ceil_property (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_concurrent_close_threads_single_resolution (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial)
+Concurrent closers on separate engines sharing DB file — exactly one resolution. ... ok
+test_entity_vote_role_denied (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_fault_inject_disk_full_simulation_on_execute (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial)
+Fault injection: force apply_effect failure mid-transaction → no executed status. ... ok
+test_injection_fuzz_corpus (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_vault_mac_bitflip_rejected (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_phase5a_readiness_gates (tests.test_forge_nativitas_5a.TestForgeNativitas5A) ... ok
+test_chapter27_twenty_two_gates (tests.test_forge_intelligentia_e2e.TestForgeIntelligentiaE2E) ... ok
+test_chapter22_twenty_five_gates (tests.test_forge_foederatio_e2e.TestForgeFoederatioE2E) ... ok
+test_chapter23_twenty_two_gates (tests.test_forge_constitutio_e2e.TestForgeConstitutioE2E) ... ok
+test_chapter30_two_forums_fifteen_gates (tests.test_forge_genesis_e2e.TestForgeGenesisE2E) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.397s
+
+OK

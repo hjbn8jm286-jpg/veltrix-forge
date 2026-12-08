@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING, Any
 
@@ -285,8 +287,8 @@ class ConstitutioService:
                 abstain += 1
         eligible = len(snapshot)
         cast = aye + nay + abstain
-        quorum_needed = int(eligible * float(prop["quorum"]) + 0.999999) if eligible else 0
-        # quorum uses cast including abstain
+        # Formal ceil(eligible * quorum); abstain counts toward quorum, not pass_ratio
+        quorum_needed = int(math.ceil(eligible * float(prop["quorum"]) - 1e-12)) if eligible else 0
         quorum_met = cast >= quorum_needed and eligible > 0
         decisive = aye + nay
         pass_ratio = float(prop["pass_ratio"])
@@ -305,65 +307,73 @@ class ConstitutioService:
         }
 
     def close_and_resolve(self, actor, proposal_id: str, *, force_founder_decide: bool | None = None) -> dict[str, Any]:
-        prop = self._get_proposal(proposal_id)
-        if prop["status"] != "open":
-            raise Forbidden("proposal not open")
-        forum_id = prop["forum_id"]
-        rule = prop["decision_rule"]
-        now = _utc()
-
-        if rule == "founder_decide":
-            if not self.eng._is_forum_member(forum_id, actor.principal_id, roles=("founder", "governor", "admin")):
-                raise Forbidden("founder_decide requires founder/admin")
-            approve = True if force_founder_decide is None else bool(force_founder_decide)
-            # allow explicit reject
-            if force_founder_decide is False:
-                approve = False
-            tally = {
-                "mode": "founder_decide",
-                "decider": actor.principal_id,
-                "approve": approve,
-                "passed": approve,
-                "eligible": 1,
-                "cast": 1,
-                "aye": 1 if approve else 0,
-                "nay": 0 if approve else 1,
-                "abstain": 0,
-                "quorum_met": True,
-                "ratio_ok": True,
-            }
-        else:
-            tally = self.tally(proposal_id)
-            # Optional: founder may not override member_majority
-            approve = tally["passed"]
-
-        status = "passed" if approve else "rejected"
+        """Close under BEGIN IMMEDIATE — concurrent closers cannot double-insert resolutions."""
         conn = self.eng.store.conn()
-        conn.execute(
-            "UPDATE proposals SET status=?, closed_at=? WHERE proposal_id=?",
-            (status, now, proposal_id),
-        )
-        from .engine import new_id
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            prop = self._get_proposal(proposal_id)
+            if prop["status"] != "open":
+                raise Forbidden("proposal not open")
+            forum_id = prop["forum_id"]
+            rule = prop["decision_rule"]
+            now = _utc()
 
-        rid = new_id("res")
-        conn.execute(
-            "INSERT INTO resolutions(resolution_id, proposal_id, forum_id, charter_version, tally, status, "
-            "execution_status, created_at) VALUES(?,?,?,?,?,?,?,?)",
-            (
-                rid,
-                proposal_id,
-                forum_id,
-                int(prop["charter_version"]),
-                json.dumps(tally),
-                status,
-                "pending" if status == "passed" else "not_applicable",
-                now,
-            ),
-        )
-        self.eng._audit(forum_id, "proposal.closed", actor.principal_id, {"proposal_id": proposal_id, "status": status})
-        self._notify(forum_id, "vmail", "governance.resolution", {"proposal_id": proposal_id, "resolution_id": rid, "status": status})
-        conn.commit()
-        return {"resolution_id": rid, "proposal_id": proposal_id, "status": status, "tally": tally}
+            if rule == "founder_decide":
+                if not self.eng._is_forum_member(forum_id, actor.principal_id, roles=("founder", "governor", "admin")):
+                    raise Forbidden("founder_decide requires founder/admin")
+                # Explicit None defaults to approve for founder path (documented); callers should pass True/False
+                approve = True if force_founder_decide is None else bool(force_founder_decide)
+                tally = {
+                    "mode": "founder_decide",
+                    "decider": actor.principal_id,
+                    "approve": approve,
+                    "passed": approve,
+                    "eligible": 1,
+                    "cast": 1,
+                    "aye": 1 if approve else 0,
+                    "nay": 0 if approve else 1,
+                    "abstain": 0,
+                    "quorum_met": True,
+                    "ratio_ok": True,
+                }
+            else:
+                tally = self.tally(proposal_id)
+                approve = tally["passed"]
+
+            status = "passed" if approve else "rejected"
+            cur = conn.execute(
+                "UPDATE proposals SET status=?, closed_at=? WHERE proposal_id=? AND status='open'",
+                (status, now, proposal_id),
+            )
+            if cur.rowcount != 1:
+                raise Forbidden("proposal not open — concurrent close won")
+            from .engine import new_id
+
+            rid = new_id("res")
+            try:
+                conn.execute(
+                    "INSERT INTO resolutions(resolution_id, proposal_id, forum_id, charter_version, tally, status, "
+                    "execution_status, created_at) VALUES(?,?,?,?,?,?,?,?)",
+                    (
+                        rid,
+                        proposal_id,
+                        forum_id,
+                        int(prop["charter_version"]),
+                        json.dumps(tally),
+                        status,
+                        "pending" if status == "passed" else "not_applicable",
+                        now,
+                    ),
+                )
+            except sqlite3.IntegrityError as e:
+                raise Forbidden("resolution already exists for proposal") from e
+            self.eng._audit(forum_id, "proposal.closed", actor.principal_id, {"proposal_id": proposal_id, "status": status})
+            self._notify(forum_id, "vmail", "governance.resolution", {"proposal_id": proposal_id, "resolution_id": rid, "status": status})
+            conn.commit()
+            return {"resolution_id": rid, "proposal_id": proposal_id, "status": status, "tally": tally}
+        except Exception:
+            conn.rollback()
+            raise
 
     def execute_resolution(self, actor, resolution_id: str) -> dict[str, Any]:
         """Atomic execution: verify auth + charter version; idempotent; no silent PASS."""
@@ -399,11 +409,13 @@ class ConstitutioService:
 
             evidence = self._apply_effect(actor, row["forum_id"], prop["kind"], body)
             now = _utc()
-            conn.execute(
+            cur = conn.execute(
                 "UPDATE resolutions SET execution_status='executed', execution_evidence=?, executed_at=? "
-                "WHERE resolution_id=?",
+                "WHERE resolution_id=? AND execution_status='pending'",
                 (json.dumps(evidence), now, resolution_id),
             )
+            if cur.rowcount != 1:
+                raise Forbidden("resolution already executed — concurrent execute won")
             self.eng._audit(
                 row["forum_id"],
                 "resolution.executed",

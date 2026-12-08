@@ -33,7 +33,9 @@ Gate accounting: **84/84 chapter gates** across **4** historical unittest method
 
 ## Standby rules
 
-No Host feature expansion · no repeated dependency probes · no Native repo clones · no QEMU / V-Mail soak interference · no model-spend loops · no Phase6 EVOLUTIO.
+No Host feature expansion · no repeated dependency probes · no Native repo clones · no QEMU / V-Mail soak interference · no Phase6 EVOLUTIO.
+
+**MAXIMA (allowed under standby §真实阻塞处理):** portable-core multi-scheme research, formal invariants, adversarial/property/fault tests, static security audit — without faking Native PASS or dual-authority DBs. See `MAXIMA-ARCHITECTURE-ALTERNATIVES.md`, `FORMAL-INVARIANTS.md`, `MAXIMA-SECURITY-AUDIT.md`.
 
 Await CONVERGENTIA UNIFICATIO fixed VOS candidate, V-IPC/Capability, Prisma native, V-ID/Persona, VHub, FOEDUS, desktop, V-Package, ABI, isolated test env — coordinated with Application Fabric requests.
 
