@@ -1,0 +1,1 @@
+"""ADVERSARIA scheme competition extensions."""

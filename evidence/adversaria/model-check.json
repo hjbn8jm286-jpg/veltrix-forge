@@ -1,0 +1,19 @@
+{
+  "tool": "adversaria-multi-forum-bfs",
+  "tool_version": "0.1.0",
+  "assumptions": [
+    "three-forum abstract world A/B/C",
+    "cooperation never copies membership or decrypt",
+    "partition fail-closed for remote auth",
+    "not a WAN/QEMU proof",
+    "inherits PROBATIO I/G/T/D/E/R/P predicates"
+  ],
+  "states_explored": 2500,
+  "transitions_attempted": 10841,
+  "max_depth": 8,
+  "max_states": 2500,
+  "invariant_failures_during_search": 0,
+  "search_counterexamples": [],
+  "attack_unexpected_accepts": [],
+  "result": "PASS"
+}

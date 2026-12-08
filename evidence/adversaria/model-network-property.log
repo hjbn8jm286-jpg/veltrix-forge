@@ -1,0 +1,20 @@
+test_cross_charter_denied (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_cycle_rejected (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_forbidden_scope (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_no_double_count (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_model_explore_pass (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_private_observe_outsider (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_relation_no_membership_bleed (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_treaty_version_fail_closed (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_distributed_resolution_idempotent (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_network_delay_reorder (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_network_dup_and_drop (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_partition_blocks_remote_auth_execute (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_partition_fail_closed_relation (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_revoke_then_execute_model (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_seeds (tests.test_forge_adversaria_property.TestAdversariaProperty) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.140s
+
+OK

@@ -1,26 +1,11 @@
-# Fault Injection Report
+# ADVERSARIA Fault Injection Report
 
-Suite: `tests/test_forge_probatio_fault.py` (+ MAXIMA apply-failure case).
+Suite: `tests/test_forge_adversaria_fault.py` (isolated temp dirs only).
 
-| Injection | Method | Recovery observation |
-|---|---|---|
-| Process crash after close commit | subprocess `_exit(1)` after durable close | Single resolution retained; second close Forbidden |
-| DB lock contention | raw `BEGIN IMMEDIATE` holder + concurrent closer | Second writer waits/errors; no silent double resolution |
-| Object corruption | overwrite `body_hash` | Execute Forbidden; status stays `pending` |
-| Auth revoke vs execute | revoke bob then bob execute | Forbidden; founder execute still once |
-| Message duplicate | outbox same `op_id` twice | Single pending row; mark sent idempotent |
-| Disk full (simulated) | BoomConn raises `OperationalError` on commit | Close aborts; after restore, exactly one successful close |
-| Apply-effect failure | appoint nonexistent member (MAXIMA) | Execute raises; `execution_status` remains `pending` |
+| Fault | Result |
+|---|---|
+| Crash after close commit | single durable resolution |
+| Commit OperationalError proxy | abort; recover to single close |
+| Illegal propose | forum retained (no DB wipe) |
 
-## Post-recovery invariants checked
-
-- Legal resolution not lost after crash-after-commit.
-- Illegal / corrupted resolution not executed.
-- Duplicate ops do not duplicate side effects.
-- Revoked principal cannot execute.
-- Audit/resolution rows remain queryable after recovery paths.
-
-## Limits
-
-- True ENOSPC on a full physical volume not staged (simulated via commit failure proxy).
-- Bit-rot beyond hash mismatch / Prisma MAC flip covered separately.
+No automatic DB reset to hide defects. No host/env destruction.

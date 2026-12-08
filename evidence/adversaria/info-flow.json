@@ -1,0 +1,13 @@
+{
+  "world0_public_count": 1,
+  "world1_public_count": 1,
+  "leaks": [],
+  "channels_out_of_scope": [
+    "timing",
+    "resource",
+    "disk_size",
+    "cpu"
+  ],
+  "absolute_nonleak_claim": false,
+  "pass": true
+}

@@ -1,0 +1,20 @@
+{
+  "model_states": 2500,
+  "model_result": "PASS",
+  "model_elapsed_s": 0.1164,
+  "competition": {
+    "A_sqlite_ipc_facade": {
+      "elapsed_s": 0.000942,
+      "size_bytes": 20480
+    },
+    "B_event_sourced": {
+      "elapsed_s": 0.269297,
+      "size_bytes": 28672
+    },
+    "C_prisma_index": {
+      "elapsed_s": 0.670936,
+      "size_bytes": 24458
+    }
+  },
+  "info_flow_pass": true
+}

@@ -1,61 +1,70 @@
-# FULL-REGRESSION-REPORT — PROBATIO
+# FULL-REGRESSION-REPORT — ADVERSARIA
 
-**Branch:** `forge-maxima-probatio`  
-**Log:** `evidence/probatio/full-regression.log`  
-**Result:** OK — 39 unittest methods in combined PROBATIO regression run.
+**Branch:** `forge-maxima-adversaria`  
+**PROBATIO freeze (unmodified):** `6efb564` / pin `cdb6e15`  
+**Official NATIVITAS freeze:** `5342b13` / `bff9f52`  
+**Log:** `evidence/adversaria/full-regression.log`
 
-## Separate counters (no mixing)
+## Separate counters (no mixing, no inherited PASS)
 
-### A. Historical chapter gates (84 gates / 4 methods)
+### Historical chapter gates
 
-| Method | Gates |
+| | Count |
 |---|---:|
-| `test_chapter30_two_forums_fifteen_gates` | 15 |
-| `test_chapter23_twenty_two_gates` | 22 |
-| `test_chapter22_twenty_five_gates` | 25 |
-| `test_chapter27_twenty_two_gates` | 22 |
-| **Total gates** | **84** |
-| **Unittest methods** | **4** |
+| Gates | **84** |
+| Unittest methods | **4** |
 
-### B. NATIVITAS 5A readiness
+### NATIVITAS 5A
 
-| Method | Count |
+| | Count |
 |---|---:|
-| `test_phase5a_readiness_gates` | 1 method (5A readiness; Phase5B=STANDBY asserted) |
+| Readiness methods | **1** |
 
-### C. MAXIMA adversarial (12 independent cases)
+### MAXIMA adversarial
 
-| Suite | Unittest methods |
+| | Count |
 |---|---:|
-| `tests.test_forge_maxima_adversarial` | **12** |
+| Methods | **12** |
 
-### D. PROBATIO formal / implementation
+### PROBATIO
 
-| Suite | Unittest methods |
+| | Count |
 |---|---:|
-| model | 4 |
+| Methods | **22** |
+
+### Combined prior joint methods
+
+| | Count |
+|---|---:|
+| Methods | **39** (= 4+1+12+22) |
+
+### ADVERSARIA (new, independent)
+
+| Suite | Methods |
+|---|---:|
+| model | 8 |
+| network | 6 |
 | property | 1 |
-| multiprocess | 2 |
-| schemes | 3 |
-| fault | 6 |
-| prisma adversarial | 6 |
-| **PROBATIO subtotal** | **22** |
+| multiforum | 7 |
+| malicious | 7 |
+| concurrent | 2 |
+| fault | 3 |
+| differential | 5 |
+| **ADVERSARIA subtotal** | **39** |
 
-### E. Model checking (not unittest methods)
+### Model checking (not unittest methods)
 
-| Metric | Value |
+| | Value |
 |---|---|
-| states_explored | 3005 |
-| result | PASS |
+| PROBATIO BFS states (reference freeze) | 3005 PASS |
+| ADVERSARIA multi-forum BFS | see `evidence/adversaria/model-check.json` |
 
-### Combined run arithmetic check
+### Policy
 
-4 (chapter) + 1 (5A) + 12 (MAXIMA) + 22 (PROBATIO) = **39** unittest methods — matches log.
+Phase5B STANDBY · Phase6 not started · `production_clearance=false` · `live_market=0`
 
-## Policy flags
+### Combined this run
 
-- `production_clearance=false`
-- `live_market=0`
-- Phase5B STANDBY
-- Phase6 EVOLUTIO not started
-- Official freeze `5342b13` / `bff9f52` not replaced
+39 prior joint + 39 ADVERSARIA = **78** unittest methods — matches `evidence/adversaria/full-regression.log`.
+
+ADVERSARIA model states explored: **2500** PASS.

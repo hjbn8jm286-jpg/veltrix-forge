@@ -1,0 +1,44 @@
+{
+  "A_sqlite_ipc_facade": {
+    "n": 8,
+    "elapsed_s": 0.009068,
+    "replay_denies": 1,
+    "conflict_denies": 1,
+    "size_bytes": 20480,
+    "rebuild_ok": null,
+    "prisma_live": null,
+    "multi_actor_focus": [
+      "replay",
+      "conflict",
+      "audit_rebuild"
+    ]
+  },
+  "B_event_sourced": {
+    "n": 8,
+    "elapsed_s": 0.075808,
+    "replay_denies": 1,
+    "conflict_denies": 1,
+    "size_bytes": 28672,
+    "rebuild_ok": true,
+    "prisma_live": null,
+    "multi_actor_focus": [
+      "replay",
+      "conflict",
+      "audit_rebuild"
+    ]
+  },
+  "C_prisma_index": {
+    "n": 8,
+    "elapsed_s": 0.408665,
+    "replay_denies": 1,
+    "conflict_denies": 1,
+    "size_bytes": 22024,
+    "rebuild_ok": null,
+    "prisma_live": true,
+    "multi_actor_focus": [
+      "replay",
+      "conflict",
+      "audit_rebuild"
+    ]
+  }
+}

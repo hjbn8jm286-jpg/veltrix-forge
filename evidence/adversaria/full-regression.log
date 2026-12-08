@@ -1,0 +1,88 @@
+test_chapter30_two_forums_fifteen_gates (tests.test_forge_genesis_e2e.TestForgeGenesisE2E) ... ok
+test_chapter23_twenty_two_gates (tests.test_forge_constitutio_e2e.TestForgeConstitutioE2E) ... ok
+test_chapter22_twenty_five_gates (tests.test_forge_foederatio_e2e.TestForgeFoederatioE2E) ... ok
+test_chapter27_twenty_two_gates (tests.test_forge_intelligentia_e2e.TestForgeIntelligentiaE2E) ... ok
+test_phase5a_readiness_gates (tests.test_forge_nativitas_5a.TestForgeNativitas5A) ... ok
+test_G1_G2_duplicate_and_outsider_vote (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G3_sequential_double_close_rejected (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G4_G5_body_tamper_and_double_execute (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_G6_forbidden_proposal_kinds (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_I1_forum_ne_domain (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_I4_private_absent_from_discovery (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_T1_quorum_ceil_property (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_concurrent_close_threads_single_resolution (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial)
+Concurrent closers on separate engines sharing DB file — exactly one resolution. ... ok
+test_entity_vote_role_denied (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_fault_inject_disk_full_simulation_on_execute (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial)
+Fault injection: force apply_effect failure mid-transaction → no executed status. ... ok
+test_injection_fuzz_corpus (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_vault_mac_bitflip_rejected (tests.test_forge_maxima_adversarial.TestForgeMaximaAdversarial) ... ok
+test_dup_vote_model (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_initial_invariants_hold (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_model_counterexample_maps_to_forge (tests.test_forge_probatio_model.TestProbatioModel)
+G4 tamper: model denies execute; FORGE must deny similarly. ... ok
+test_model_explore_pass (tests.test_forge_probatio_model.TestProbatioModel) ... ok
+test_random_seeds (tests.test_forge_probatio_property.TestProbatioProperty) ... ok
+test_multiprocess_close_single_resolution (tests.test_forge_probatio_multiprocess.TestProbatioMultiprocess) ... ok
+test_multiprocess_execute_single_effect (tests.test_forge_probatio_multiprocess.TestProbatioMultiprocess) ... ok
+test_bench_three_schemes (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_event_chain_detects_tamper (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_outbox_idempotent_enqueue (tests.test_forge_probatio_schemes.TestProbatioSchemes) ... ok
+test_corrupt_resolution_row_denied_on_execute (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_crash_after_close_preserves_single_resolution (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_db_lock_contention_second_writer_waits_or_denies (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_disk_full_simulated_via_commit_failure (tests.test_forge_probatio_fault.TestProbatioFault)
+Simulate disk-full: proxy connection raises OperationalError on commit → no silent success. ... ok
+test_outbox_duplicate_delivery_idempotent (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_revoke_then_execute_denied (tests.test_forge_probatio_fault.TestProbatioFault) ... ok
+test_governance_privilege_does_not_auto_disclose (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial)
+FORGE founder status must not imply Prisma private read without grant. ... ok
+test_grant_then_revoke_denies (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_live_partial_boundary_recorded (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_mac_tamper_rejected (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_outsider_private_denied (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_verify_does_not_leak_body (tests.test_forge_probatio_prisma_adversarial.TestProbatioPrismaAdversarial) ... ok
+test_cross_charter_denied (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_cycle_rejected (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_forbidden_scope (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_delegation_no_double_count (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_model_explore_pass (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_private_observe_outsider (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_relation_no_membership_bleed (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_treaty_version_fail_closed (tests.test_forge_adversaria_model.TestAdversariaModel) ... ok
+test_distributed_resolution_idempotent (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_network_delay_reorder (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_network_dup_and_drop (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_partition_blocks_remote_auth_execute (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_partition_fail_closed_relation (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_revoke_then_execute_model (tests.test_forge_adversaria_network.TestAdversariaNetwork) ... ok
+test_seeds (tests.test_forge_adversaria_property.TestAdversariaProperty) ... ok
+test_charter_local_only (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_cooperation_no_auto_vote_or_membership (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_delegation_cannot_include_decrypt (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_delegation_revoke_blocks_scope (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_forbidden_kinds_each_forum (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_independent_ids_and_charters (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_private_c_absent_from_a_discovery (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_agent_cannot_gain_voting_role (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_body_tamper_before_execute (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_duplicate_vote_rejected (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_expired_delegation_inactive (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_forged_resolution_row_execute_denied (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_impersonation_via_wrong_principal (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_injection_post_not_system_instruction (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_execute_vs_second_execute_multiprocess (tests.test_forge_adversaria_concurrent.TestAdversariaConcurrent) ... ok
+test_multiprocess_close_two_forums_independent (tests.test_forge_adversaria_concurrent.TestAdversariaConcurrent) ... ok
+test_crash_after_close (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_no_db_reset_on_failure (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_partial_commit_proxy_then_recover (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_cross_charter_model_and_host (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_g6_aligned (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_info_flow_probe (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_private_observe_model_and_host (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_scheme_competition (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 36.397s
+
+OK

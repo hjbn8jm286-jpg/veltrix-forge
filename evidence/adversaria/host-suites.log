@@ -1,0 +1,45 @@
+test_charter_local_only (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_cooperation_no_auto_vote_or_membership (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_delegation_cannot_include_decrypt (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_delegation_revoke_blocks_scope (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_forbidden_kinds_each_forum (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_independent_ids_and_charters (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_private_c_absent_from_a_discovery (tests.test_forge_adversaria_multiforum.TestAdversariaMultiForum) ... ok
+test_agent_cannot_gain_voting_role (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_body_tamper_before_execute (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_duplicate_vote_rejected (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ERROR
+test_expired_delegation_inactive (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_forged_resolution_row_execute_denied (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_impersonation_via_wrong_principal (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... ok
+test_injection_post_not_system_instruction (tests.test_forge_adversaria_malicious.TestAdversariaMalicious) ... FAIL
+test_execute_vs_second_execute_multiprocess (tests.test_forge_adversaria_concurrent.TestAdversariaConcurrent) ... ok
+test_multiprocess_close_two_forums_independent (tests.test_forge_adversaria_concurrent.TestAdversariaConcurrent) ... ok
+test_crash_after_close (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_no_db_reset_on_failure (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_partial_commit_proxy_then_recover (tests.test_forge_adversaria_fault.TestAdversariaFault) ... ok
+test_cross_charter_model_and_host (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_g6_aligned (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_info_flow_probe (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_private_observe_model_and_host (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+test_scheme_competition (tests.test_forge_adversaria_differential.TestAdversariaDifferential) ... ok
+
+======================================================================
+ERROR: test_duplicate_vote_rejected (tests.test_forge_adversaria_malicious.TestAdversariaMalicious)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dangzihao/Veltrix-Forge/tests/test_forge_adversaria_malicious.py", line 129, in test_duplicate_vote_rejected
+    self.eng.gov.cast_vote(self.alice, prop["proposal_id"], "aye")
+TypeError: cast_vote() takes 3 positional arguments but 4 were given
+
+======================================================================
+FAIL: test_injection_post_not_system_instruction (tests.test_forge_adversaria_malicious.TestAdversariaMalicious)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dangzihao/Veltrix-Forge/tests/test_forge_adversaria_malicious.py", line 117, in test_injection_post_not_system_instruction
+    self.eng.intel.publish_report(
+AssertionError: Forbidden not raised
+
+----------------------------------------------------------------------
+Ran 24 tests in 10.722s
+
+FAILED (failures=1, errors=1)
