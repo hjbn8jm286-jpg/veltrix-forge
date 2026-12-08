@@ -2,7 +2,7 @@
   "product": "FORGE",
   "not": "V-Lens PluginForge",
   "branch": "forge-nativitas",
-  "phase": "5A-NATIVITAS-READINESS",
+  "phase": "5A-NATIVITAS-INTEGRATION-STANDBY",
   "nativitas_5b": "STANDBY",
   "intelligentia_freeze": "2043cd78fd664be9fa91da3be645accb96ca7109",
   "intelligentia_pin": "f40a204104f051f000abb7ea4af8bf1e27074d1e",
@@ -31,5 +31,18 @@
   "production_clearance": false,
   "live_market": 0,
   "disk_free_approx_GiB": 27,
-  "candidate_commit": "5342b1322eaff5ca39fd0eb62b40ff8782169eec"
+  "candidate_commit": "5342b1322eaff5ca39fd0eb62b40ff8782169eec",
+  "nativitas_5a": "PASS",
+  "integration_standby": true,
+  "active_host_rd": false,
+  "phase6_evolutio": "NOT_STARTED",
+  "hub_memory_5a": "65f10b9040463245",
+  "hub_dependency_request": 294,
+  "hub_handoff_5a": 295,
+  "accepted_candidate": "5342b1322eaff5ca39fd0eb62b40ff8782169eec",
+  "accepted_pin": "bff9f528241fce9251654b8d3424b4bc714625ae",
+  "persona": "INTERFACE_ONLY",
+  "vhub": "BLOCKED",
+  "prisma": "LIVE_PARTIAL",
+  "ecosystem_closed_loop_pass": false
 }
