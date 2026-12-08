@@ -1,6 +1,6 @@
 # ADVERSARIA Architecture
 
-**Branch:** `forge-maxima-adversaria`  
+**Branch:** `forge-maxima-adversaria` @ `78ca3f1`  
 **Accepts PROBATIO freeze:** `6efb564` (docs pin `cdb6e15`) — **read-only / unmodified**  
 **Official NATIVITAS freeze:** `5342b13` / `bff9f52` (unchanged)  
 **Hub:** memory `dad29209a691bc24`, handoff `#318`  

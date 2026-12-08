@@ -19,6 +19,7 @@
 | Field | Value |
 |---|---|
 | Branch | `forge-maxima-adversaria` |
+| Research tip | `78ca3f1` |
 | Base | `cdb6e15` (includes PROBATIO tip as ancestor; does not rewrite it) |
 | Focus | multi-forum adversarial governance, federation invariants, delegation, partition, info-flow |
 
