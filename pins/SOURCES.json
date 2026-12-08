@@ -39,5 +39,8 @@
   "disk_free_approx_GiB": 12,
   "runtime": "Host Python + SQLite (NOT Native)",
   "production_clearance": false,
-  "live_market": 0
+  "live_market": 0,
+  "candidate_commit": "0a37af91927e3ac4801560aaa5d9645f20ccc536",
+  "chapter23": "22/22 PASS",
+  "chapter30_regression": "15/15 PASS"
 }
