@@ -1,20 +1,24 @@
-# FORGE — NATIVITAS INTEGRATION STANDBY
+# FORGE — NATIVITAS INTEGRATION STANDBY (+ ADVERSARIA EXIT)
 
-Accepted: Phase 5A development-side freeze.
+Accepted: Phase 5A development-side freeze.  
+Accepted: MAXIMA research track closed after ADVERSARIA EXIT (see `ADVERSARIA-EXIT.md`).
 
 | Field | Value |
 |-------|--------|
-| Candidate | `forge-nativitas` @ `5342b1322eaff5ca39fd0eb62b40ff8782169eec` |
-| Pin | `bff9f528241fce9251654b8d3424b4bc714625ae` |
-| Hub memory | `65f10b9040463245` |
-| Dependency request | Hub `#294` |
-| Handoff | Hub `#295` |
+| Official candidate | `forge-nativitas` @ `5342b13` |
+| Official pin | `bff9f52` |
+| PROBATIO (review only) | `6efb564` / `cdb6e15` — **do not modify** |
+| ADVERSARIA (research) | `78ca3f1` / `aff996c` — **do not auto-promote** |
+| Hub dependency request | `#294` |
+| Hub handoff | `#295` |
+| ADVERSARIA hub | memory `76145568b2daafbb` · handoff `#343` |
 
 ## Protected results
 
-GENESIS · CONSTITUTIO · FOEDERATIO · INTELLIGENTIA · NATIVITAS 5A
+GENESIS · CONSTITUTIO · FOEDERATIO · INTELLIGENTIA · NATIVITAS 5A · MAXIMA (PROBATIO + ADVERSARIA research)
 
-Gate accounting: **84/84 chapter gates** across **4** historical unittest methods (15+22+25+22). Not 84 TestCases.
+Gate accounting: **84/84 chapter gates** across **4** historical unittest methods (15+22+25+22). Not 84 TestCases.  
+Latest combined regression (ADVERSARIA tip): **78/78** methods (39 prior joint + 39 ADVERSARIA).
 
 ## Status locks
 
@@ -22,7 +26,8 @@ Gate accounting: **84/84 chapter gates** across **4** historical unittest method
 |-----|--------|
 | Phase5A | PASS |
 | Phase5B | STANDBY |
-| Prisma | LIVE_PARTIAL |
+| MAXIMA deep research | **CLOSED** (no MAXIMA IV) |
+| Prisma | LIVE_PARTIAL · `matrix_pass=false` · dep `57c5aa9` |
 | Persona | INTERFACE_ONLY |
 | VHub | BLOCKED |
 | Native EL0 / IPC / GUI | BLOCKED |
@@ -33,10 +38,11 @@ Gate accounting: **84/84 chapter gates** across **4** historical unittest method
 
 ## Standby rules
 
-No Host feature expansion · no repeated dependency probes · no Native repo clones · no QEMU / V-Mail soak interference · no Phase6 EVOLUTIO.
+No Host feature expansion · no repeated completed research · no Native repo clones · no QEMU / V-Mail soak interference · no Phase6 EVOLUTIO · no auto baseline elevation · no ABI rewrite.
 
-**MAXIMA (allowed under standby §真实阻塞处理):** portable-core multi-scheme research, formal invariants, adversarial/property/fault tests, static security audit — without faking Native PASS or dual-authority DBs. See `MAXIMA-ARCHITECTURE-ALTERNATIVES.md`, `FORMAL-INVARIANTS.md`, `MAXIMA-SECURITY-AUDIT.md`.
+Respond only to: real security defects · VERITAS review · necessary compatibility · CONVERGENTIA dependency handoff · NATIVITAS 5B real acceptance when deps exist.
 
-Await CONVERGENTIA UNIFICATIO fixed VOS candidate, V-IPC/Capability, Prisma native, V-ID/Persona, VHub, FOEDUS, desktop, V-Package, ABI, isolated test env — coordinated with Application Fabric requests.
+Bounded model checks ≠ full-system mathematical proof.  
+SQLite local transactions ≠ cross-service global atomicity.
 
-Resume: re-verify candidate provenance, then NATIVITAS Ch.19 25-item native acceptance with separate EL0/IPC/GUI/Prisma/business judgments. No Host silent fallback. Native forum PASS ≠ full federation/ecosystem PASS.
+Await CONVERGENTIA: Native EL0, V-IPC, Caller Badge, V-ID/Capability, Prisma, Persona, VHub, FOEDUS, native desktop, packaging, isolated Guest test env — coordinated with Application Fabric; FORGE must not rebuild duplicate infrastructure.

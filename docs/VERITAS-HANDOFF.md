@@ -1,33 +1,41 @@
-# VERITAS Handoff — FORGE ADVERSARIA Research Candidate
+# VERITAS Handoff — FORGE ADVERSARIA EXIT / STANDBY
 
-## Do not disturb under review
+## Accepted research (development-side)
 
 | Item | Value |
 |---|---|
-| PROBATIO research freeze | `6efb564` |
-| PROBATIO docs pin | `cdb6e15` |
-| Hub memory | `dad29209a691bc24` |
-| Hub handoff | `#318` |
-| Action | **unmodified** — ADVERSARIA is a separate branch/candidate |
-
-## Official product freeze (unchanged)
-
-`5342b13` / `bff9f52` · Phase5B STANDBY · Phase6 not started · `production_clearance=false` · `live_market=0`
-
-## ADVERSARIA research candidate
-
-| Field | Value |
-|---|---|
 | Branch | `forge-maxima-adversaria` |
-| Research tip | `78ca3f1` |
-| Base | `cdb6e15` (includes PROBATIO tip as ancestor; does not rewrite it) |
-| Focus | multi-forum adversarial governance, federation invariants, delegation, partition, info-flow |
+| ADVERSARIA freeze | `78ca3f1` |
+| Docs pin | `aff996c` |
+| Hub | memory `76145568b2daafbb` · handoff `#343` |
+| Regression | 78/78 |
+| Multi-forum model | 2500 states PASS |
+| MAXIMA IV | **not started** |
+| Posture | **STANDBY** after ADVERSARIA EXIT |
 
-## Request
+## Protect under independent review
 
-Independent VERITAS review of ADVERSARIA tip.  
-If PROBATIO defects are found, file separate defect evidence and notify VERITAS immediately — do not wait for ADVERSARIA completion.
+| Candidate | Refs | Rule |
+|---|---|---|
+| Official NATIVITAS | `5342b13` / `bff9f52` | Do not auto-replace |
+| PROBATIO | `6efb564` / `cdb6e15` | Do not modify while under review (`#318` / `dad29209a691bc24`) |
+| ADVERSARIA | `78ca3f1` / `aff996c` | Separate research diffs only; no auto baseline elevate |
 
-## Deliverables
+## VERITAS focus areas (ADVERSARIA deltas)
 
-See Ch.26 list in `docs/ADVERSARIA-ARCHITECTURE.md` and files under `docs/*` ADVERSARIA set + `evidence/adversaria/` + `adversaria/` + `tests/test_forge_adversaria_*.py`.
+Multi-forum governance FSM · delegation · duplicate vote · Treaty auth · network partition · distributed resolution · information flow · revocation · transaction recovery.
+
+**Do not** interpret bounded model checking as a complete system mathematical proof.
+
+## Prisma
+
+LIVE_PARTIAL · `matrix_pass=false` · formal dep remains `57c5aa9`.  
+CONCORDIA candidates: isolation/compat only when authorized — no automatic pin change.
+
+## NATIVITAS 5B
+
+STANDBY until real Native/EL0/IPC/Badge/Capability/Prisma/Persona/VHub/FOEDUS/desktop/packaging/Guest evidence exists. Host fallback ≠ Native PASS.
+
+## Locks
+
+`production_clearance=false` · `live_market=0` · Phase6 EVOLUTIO not started.
