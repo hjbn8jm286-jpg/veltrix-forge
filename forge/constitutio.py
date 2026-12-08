@@ -508,6 +508,10 @@ class ConstitutioService:
         if kind == "dissolve_forum":
             # Mark dissolving — actual seal requires confirm path separately for safety
             return {"applied": "dissolve_forum_authorized", "note": "call dissolve_forum(confirm=True) after resolution"}
+        if kind == "forum_cooperation":
+            return {"applied": "forum_cooperation_authorized", "body": body, "note": "Foederatio binds Foedus treaty separately"}
+        if kind == "joint_topic_create":
+            return {"applied": "joint_topic_authorized", "body": body}
         raise ValidationError("unhandled proposal kind", kind=kind)
 
     # ----- delegation -----

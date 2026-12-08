@@ -1,33 +1,14 @@
-# FULL-REGRESSION-REPORT — Phase 2 CONSTITUTIO
-
-## Genesis Chapter 30 (must remain 15/15)
+# FULL-REGRESSION-REPORT — Phase 3
 
 ```bash
 cd ~/Veltrix-Forge
-python3 -B -m unittest tests.test_forge_genesis_e2e -v
+python3 -B -m unittest tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v
 ```
 
-Result: **PASS** (re-run on `forge-constitutio`; not recycled `5843e3b` evidence alone).
+| Suite | Result |
+|-------|--------|
+| FOEDERATIO Ch22 | 25/25 PASS (local dual-host; no WAN claim) |
+| CONSTITUTIO Ch23 | 22/22 PASS (re-run) |
+| GENESIS Ch30 | 15/15 PASS (re-run) |
 
-## Constitutio Chapter 23 (22/22)
-
-```bash
-python3 -B -m unittest tests.test_forge_constitutio_e2e -v
-```
-
-Result: **PASS**.
-
-## Combined
-
-```bash
-python3 -B -m unittest tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v
-```
-
-Log: `evidence/phase2-constitutio-e2e.log` — Ran 2 tests … OK.
-
-## Baseline
-
-- Genesis freeze: `5843e3b25aa7b9402d90c461b47fa919a33cdbbd`  
-- FOEDUS: `7f48609` readonly  
-- Hub decision: `ff4dca49269a85e8`  
-- Prior handoff: `#258`
+Baseline: constitutio `@0a37af9` / pin `008df94`. FOEDUS `7f48609` readonly.

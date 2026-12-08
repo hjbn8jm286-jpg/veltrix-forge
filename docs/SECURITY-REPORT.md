@@ -1,26 +1,12 @@
-# SECURITY-REPORT — FORGE Phase 2 CONSTITUTIO
+# SECURITY-REPORT — FORGE Phase 3 FOEDERATIO
 
-## Covered adversarial paths (with real Forbidden failures)
+## Adversarial coverage (real Forbidden failures)
 
-| Attack | Result |
-|--------|--------|
-| Impersonate governor via outsider propose | Denied (not member) |
-| Forge membership / cross-forum vote | Denied (snapshot / membership) |
-| Malicious `grant_decrypt` proposal | Denied (FORBIDDEN_PROPOSAL_KINDS) |
-| Duplicate vote | Denied |
-| Expired vote | Denied at cast after deadline |
-| Unauthorized charter revise (founder mode member) | Denied |
-| Privilege escalation via forbidden scopes | Denied at delegate |
-| Cross-forum permission leak (read/decrypt) | Denied |
-| Concurrent / duplicate resolution exec | Second exec Denied; SQLite IMMEDIATE |
-| Old charter drift at execute | Denied (reconfirm) |
-| Revoked member revival via snapshot | Snapshot does not restore current rights |
-| Unauthorized dissolve | Still requires founder + confirm on engine path |
-| Partial write / crash | Rollback on execute exception; status consistency gate 22 |
+Forum/domain spoof via missing relation/treaty; unauthorized sign path blocked by Foedus trust;
+duplicate events idempotent; private directory non-leak; private cite denied; revoked credentials rejected;
+closed gate rejects outbound; cold restore does not revive revoked relations.
 
 ## Explicit non-claims
 
-- Not Native HSM.  
-- Not cross-node Foedus soak.  
-- Disk ~12GiB free remaining — no full Native clone.  
-- `production_clearance=false`, `live_market=0`.
+WAN/QEMU federation, Bridge SBA execution, Native, Prisma sealed share, production clearance.
+`production_clearance=false`, `live_market=0`. QEMU/V-Mail soak processes left untouched.

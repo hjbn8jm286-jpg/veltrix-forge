@@ -1,0 +1,15 @@
+FORGE Phase3 FOEDERATIO Chapter22 + regressions
+branch=forge-foederatio
+constitutio_freeze=0a37af91927e3ac4801560aaa5d9645f20ccc536
+constitutio_pin=008df946c8eecbd50072eb0dad233ee952f6e385
+foedus=7f48609177492b72d3a5a94158dc64e9c0fd8683
+chapter22=25/25 PASS LOCAL_DUAL_HOST_HTTP
+federated_network_claim=false
+cross_node_qemu_wan=BLOCKED
+sba_bridge=INTERFACE_ONLY
+engineering_center_8775=BLOCKED
+chapter23=22/22 PASS
+chapter30=15/15 PASS
+production_clearance=false
+live_market=0
+retest=python3 -B -m unittest tests.test_forge_foederatio_e2e tests.test_forge_constitutio_e2e tests.test_forge_genesis_e2e -v

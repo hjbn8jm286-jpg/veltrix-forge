@@ -195,6 +195,84 @@ CREATE TABLE IF NOT EXISTS notify_outbox (
   status TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS forum_relations (
+  relation_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  peer_forum_id TEXT NOT NULL,
+  peer_domain_id TEXT NOT NULL,
+  relation_kind TEXT NOT NULL,
+  treaty_id TEXT,
+  status TEXT NOT NULL,
+  terms TEXT NOT NULL,
+  approval_evidence TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  revoked_at TEXT,
+  UNIQUE(forum_id, peer_forum_id)
+);
+CREATE TABLE IF NOT EXISTS content_citations (
+  citation_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  source_forum_id TEXT NOT NULL,
+  source_content_id TEXT NOT NULL,
+  source_version INTEGER NOT NULL,
+  mode TEXT NOT NULL,
+  integrity_sha256 TEXT NOT NULL,
+  auth_scope TEXT NOT NULL,
+  relation_id TEXT,
+  created_at TEXT NOT NULL,
+  created_by TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS joint_topics (
+  joint_topic_id TEXT PRIMARY KEY,
+  relation_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  owner_forum_id TEXT NOT NULL,
+  peer_forum_id TEXT NOT NULL,
+  access_scope TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS joint_posts (
+  joint_post_id TEXT PRIMARY KEY,
+  joint_topic_id TEXT NOT NULL,
+  author_forum_id TEXT NOT NULL,
+  author_id TEXT NOT NULL,
+  body_hash TEXT NOT NULL,
+  sealed_body TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS fed_events (
+  event_id TEXT PRIMARY KEY,
+  forum_id TEXT NOT NULL,
+  peer_forum_id TEXT,
+  treaty_id TEXT,
+  event_kind TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  payload_digest TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  delivered_at TEXT,
+  ack_stage TEXT
+);
+CREATE TABLE IF NOT EXISTS sba_gates (
+  forum_id TEXT PRIMARY KEY,
+  outbound_open INTEGER NOT NULL,
+  inbound_open INTEGER NOT NULL,
+  allowed_peers TEXT NOT NULL,
+  note TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  bridge_status TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS fed_credentials (
+  credential_id TEXT PRIMARY KEY,
+  relation_id TEXT NOT NULL,
+  forum_id TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  status TEXT NOT NULL,
+  issued_at TEXT NOT NULL,
+  revoked_at TEXT
+);
 """
 
 
