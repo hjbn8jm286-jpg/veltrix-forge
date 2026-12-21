@@ -17,7 +17,6 @@ from urllib.parse import urlparse
 
 from . import CITE_MODES, RELATION_KINDS
 from .errors import Forbidden, NotFound, ValidationError
-from .paths import ensure_foedus_on_path
 from .vault import dumps
 
 if TYPE_CHECKING:
@@ -52,7 +51,6 @@ class _TreatyHTTP(ThreadingHTTPServer):
 
     def __init__(self, engine):
         self.treaty_engine = engine
-        ensure_foedus_on_path()
         from veltrix_treaty.api import TreatyAPI
 
         self.api = TreatyAPI(engine, resolve_actor=lambda h: "forge-gateway")
@@ -118,7 +116,6 @@ class FoederatioService:
         forum = self.eng.get_forum(forum_id)
         if self.treaty is not None:
             raise ValidationError("federation already enabled on this node")
-        ensure_foedus_on_path()
         from veltrix_treaty.engine import TreatyEngine
         from veltrix_treaty.store import Store
 
